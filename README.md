@@ -33,7 +33,7 @@ Before running the project, make sure you have:
 1. Clone this repository.
 
 ```bash
-git clone https://github.com/<your-username>/Local-Ollama-Chatbot.git
+git clone https://github.com/Nidhish077/Local-Ollama-Chatbot.git
 ```
 
 2. Navigate to the project folder.
