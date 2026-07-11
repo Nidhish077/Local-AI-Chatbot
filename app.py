@@ -1,36 +1,23 @@
 import streamlit as st
 import ollama
 
-# -----------------------------
-# Page Configuration
-# -----------------------------
-st.set_page_config(
-    page_title="Local AI Chatbot",
-    page_icon="🤖",
-    layout="wide"
-)
+st.set_page_config(page_title="Local AI Chatbot", page_icon="🤖", layout="wide")
 
 st.title("🤖 Local AI Chatbot")
-st.caption("Powered by Ollama")
+st.caption("Run AI models locally with Ollama")
 
-# -----------------------------
-# Sidebar
-# -----------------------------
 with st.sidebar:
-    st.header("⚙️ Settings")
+    st.header("Settings")
 
     model = st.selectbox(
-        "Choose Model",
-        ["llama3"]
+        "Model",
+        ["llama3", "mistral", "gemma3"]
     )
 
-    if st.button("🗑 Clear Chat"):
+    if st.button("Clear Chat"):
         st.session_state.messages = []
         st.rerun()
 
-# -----------------------------
-# Chat History
-# -----------------------------
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
@@ -38,14 +25,9 @@ for message in st.session_state.messages:
     with st.chat_message(message["role"]):
         st.markdown(message["content"])
 
-# -----------------------------
-# User Input
-# -----------------------------
-prompt = st.chat_input("Type your message...")
+prompt = st.chat_input("Ask me anything...")
 
 if prompt:
-
-    # Show user message
     st.session_state.messages.append(
         {"role": "user", "content": prompt}
     )
@@ -53,10 +35,8 @@ if prompt:
     with st.chat_message("user"):
         st.markdown(prompt)
 
-    # Generate response
     with st.chat_message("assistant"):
         with st.spinner("Thinking..."):
-
             try:
                 response = ollama.chat(
                     model=model,
@@ -66,11 +46,10 @@ if prompt:
                 reply = response["message"]["content"]
 
             except Exception as e:
-                reply = f"❌ Error: {e}"
+                reply = f"Error: {e}"
 
             st.markdown(reply)
 
-    # Save assistant response
     st.session_state.messages.append(
         {"role": "assistant", "content": reply}
     )
